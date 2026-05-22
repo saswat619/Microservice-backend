@@ -1,0 +1,4 @@
+com\travel360\gateway\util\JwtUtil.class
+com\travel360\gateway\filter\JwtAuthenticationFilter$Config.class
+com\travel360\gateway\ApiGatewayApplication.class
+com\travel360\gateway\filter\JwtAuthenticationFilter.class

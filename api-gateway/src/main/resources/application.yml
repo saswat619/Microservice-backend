@@ -1,0 +1,232 @@
+spring:
+  application:
+    name: api-gateway
+  config:
+    import: optional:configserver:http://localhost:8888
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      routes:
+        # Auth Service Routes
+        - id: auth-service
+          uri: lb://auth-service
+          predicates:
+            - Path=/api/v1/auth/**
+          filters:
+            - JwtAuthenticationFilter
+
+        # User Service Routes
+        - id: user-service-users
+          uri: lb://user-service
+          predicates:
+            - Path=/api/v1/users/**
+          filters:
+            - JwtAuthenticationFilter
+
+        - id: user-service-customers
+          uri: lb://user-service
+          predicates:
+            - Path=/api/v1/customers/**
+          filters:
+            - JwtAuthenticationFilter
+
+        - id: user-service-partners
+          uri: lb://user-service
+          predicates:
+            - Path=/api/v1/partners/**
+          filters:
+            - JwtAuthenticationFilter
+
+        # Booking Service Routes
+        - id: booking-service-bookings
+          uri: lb://booking-service
+          predicates:
+            - Path=/api/v1/bookings/**
+          filters:
+            - JwtAuthenticationFilter
+
+        - id: booking-service-itineraries
+          uri: lb://booking-service
+          predicates:
+            - Path=/api/v1/itineraries/**
+          filters:
+            - JwtAuthenticationFilter
+
+        - id: booking-service-inventory
+          uri: lb://booking-service
+          predicates:
+            - Path=/api/v1/inventory/**
+          filters:
+            - JwtAuthenticationFilter
+
+        # Payment Service Routes
+        - id: payment-service-payments
+          uri: lb://payment-service
+          predicates:
+            - Path=/api/v1/payments/**
+          filters:
+            - JwtAuthenticationFilter
+
+        - id: payment-service-invoices
+          uri: lb://payment-service
+          predicates:
+            - Path=/api/v1/invoices/**
+          filters:
+            - JwtAuthenticationFilter
+
+        - id: payment-service-settlements
+          uri: lb://payment-service
+          predicates:
+            - Path=/api/v1/settlements/**
+          filters:
+            - JwtAuthenticationFilter
+
+        # Notification Service Routes
+        - id: notification-service-notifications
+          uri: lb://notification-service
+          predicates:
+            - Path=/api/v1/notifications/**
+          filters:
+            - JwtAuthenticationFilter
+
+        - id: notification-service-auditlogs
+          uri: lb://notification-service
+          predicates:
+            - Path=/api/v1/audit-logs/**
+          filters:
+            - JwtAuthenticationFilter
+
+        # Report Service Routes
+        - id: report-service-kpi
+          uri: lb://report-service
+          predicates:
+            - Path=/api/v1/kpi-reports/**
+          filters:
+            - JwtAuthenticationFilter
+
+        - id: report-service-compliance
+          uri: lb://report-service
+          predicates:
+            - Path=/api/v1/compliance-reports/**
+          filters:
+            - JwtAuthenticationFilter
+
+        # Booking Checkout
+        - id: booking-service-checkout
+          uri: lb://booking-service
+          predicates:
+            - Path=/api/v1/checkout/**
+          filters:
+            - JwtAuthenticationFilter
+
+        # ── Swagger / OpenAPI doc routes (no JWT) ──────────────────────────
+        - id: auth-service-docs
+          uri: lb://auth-service
+          predicates:
+            - Path=/v3/api-docs/auth-service
+          filters:
+            - RewritePath=/v3/api-docs/auth-service, /v3/api-docs
+
+        - id: user-service-docs
+          uri: lb://user-service
+          predicates:
+            - Path=/v3/api-docs/user-service
+          filters:
+            - RewritePath=/v3/api-docs/user-service, /v3/api-docs
+
+        - id: booking-service-docs
+          uri: lb://booking-service
+          predicates:
+            - Path=/v3/api-docs/booking-service
+          filters:
+            - RewritePath=/v3/api-docs/booking-service, /v3/api-docs
+
+        - id: payment-service-docs
+          uri: lb://payment-service
+          predicates:
+            - Path=/v3/api-docs/payment-service
+          filters:
+            - RewritePath=/v3/api-docs/payment-service, /v3/api-docs
+
+        - id: notification-service-docs
+          uri: lb://notification-service
+          predicates:
+            - Path=/v3/api-docs/notification-service
+          filters:
+            - RewritePath=/v3/api-docs/notification-service, /v3/api-docs
+
+        - id: report-service-docs
+          uri: lb://report-service
+          predicates:
+            - Path=/v3/api-docs/report-service
+          filters:
+            - RewritePath=/v3/api-docs/report-service, /v3/api-docs
+
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins:
+              - "http://localhost:3000"
+              - "http://localhost:3002"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+            allowedHeaders: "*"
+            allowCredentials: true
+
+server:
+  port: 8079
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
+
+jwt:
+  secret: dTr4v3l360S3cur1tyK3y2026Base64EncodedSecretForHS256AlgorithmMinimum256Bits!!
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,gateway
+  endpoint:
+    health:
+      show-details: always
+    gateway:
+      enabled: true
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    urls:
+      - name: 1. Auth Service
+        url: /v3/api-docs/auth-service
+      - name: 2. User Service
+        url: /v3/api-docs/user-service
+      - name: 3. Booking Service
+        url: /v3/api-docs/booking-service
+      - name: 4. Payment Service
+        url: /v3/api-docs/payment-service
+      - name: 5. Notification Service
+        url: /v3/api-docs/notification-service
+      - name: 6. Report Service
+        url: /v3/api-docs/report-service
+    use-root-path: true
+  api-docs:
+    enabled: true
+
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG
+    com.travel360.gateway: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} %-5level [%thread] %logger{36} - %msg%n"

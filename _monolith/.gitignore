@@ -1,0 +1,33 @@
+# Maven
+target/
+!.mvn/wrapper/maven-wrapper.jar
+HELP.md
+
+# Compiled
+*.class
+
+# IntelliJ
+.idea/
+*.iml
+*.iws
+
+# Eclipse
+.project
+.classpath
+.settings/
+.factorypath
+
+# VSCode
+.vscode/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local config overrides — never commit these
+src/main/resources/application-local.properties
+src/main/resources/application-prod.properties
+src/main/resources/secrets.properties

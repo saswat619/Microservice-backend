@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(xlsx)",
+      "Skill(xlsx:*)",
+      "PowerShell($env:PATH -split ';' | Where-Object { $_ -match 'python\\\\|java\\\\|jdk' })",
+      "Bash(mkdir -p \"C:/Users/2492354/Downloads/travel3600/travel36000/booking-service/src/test/java/com/travel360/booking/service\")",
+      "Bash(mkdir -p \"C:/Users/2492354/Downloads/travel3600/travel36000/payment-service/src/test/java/com/travel360/payment/service\")",
+      "Bash(mkdir -p \"C:/Users/2492354/Downloads/travel3600/travel36000/notification-service/src/test/java/com/travel360/notification/service\")",
+      "Bash(mkdir -p \"C:/Users/2492354/Downloads/travel3600/travel36000/auth-service/src/test/java/com/travel360/auth/service\")",
+      "Bash(mkdir -p \"C:/Users/2492354/Downloads/travel3600/travel36000/user-service/src/test/java/com/travel360/user/service\")",
+      "Bash(Test-Path \"C:\\\\Users\\\\2492354\\\\Downloads\\\\travel3600\\\\travel36000\\\\README.md\")",
+      "Bash(mkdir -p \"C:/Users/2492354/Downloads/travel3600/travel36000/report-service/src/test/java/com/travel360/report/service\" && echo \"done\")",
+      "PowerShell(cmd /c \"dir C:\\\\Users\\\\2492354\\\\Downloads\\\\travel3600\\\\travel36000\\\\backend\")"
+    ]
+  }
+}
